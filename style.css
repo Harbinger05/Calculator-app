@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: hsl(222, 26%, 31%);
+    --bg-keypad: hsl(223, 31%, 20%);
+    --bg-input: hsl(224, 36%, 15%);
+    --text-primary: hsl(0, 0%, 100%);
+    --accent: hsl(6, 63%, 50%);
+    --accent-shadow: hsl(6, 70%, 34%);
+    --bg-key-btn: rgb(234, 227, 219);
+    --key-btn-shadow: hsl(28deg 15.63% 65.28%);
+    --key-btn-color: hsl(221, 14%, 31%);
+    --special-key-colors: hsl(225, 21%, 49%);
+    --special-key-shadow: hsl(224, 28%, 35%);
+}
+
+.theme-1 {
+    --bg-main: hsl(222, 26%, 31%);
+    --bg-keypad: hsl(223, 31%, 20%);
+    --bg-input: hsl(224, 36%, 15%);
+    --text-primary: hsl(0, 0%, 100%);
+    --accent: hsl(6, 63%, 50%);
+    --accent-shadow: hsl(6, 70%, 34%);
+    --bg-key-btn: rgb(234, 227, 219);
+    --key-btn-shadow: hsl(28deg 15.63% 65.28%);
+    --key-btn-color: hsl(221, 14%, 31%);
+    --special-key-colors: hsl(225, 21%, 49%);
+    --special-key-shadow: hsl(224, 28%, 35%);
+}
+
+.theme-2 {
+    --bg-main: hsl(0, 0%, 90%);
+    --bg-keypad: hsl(0, 5%, 81%);
+    --bg-input: hsl(0, 0%, 93%);
+    --text-primary: hsl(60, 10%, 19%);
+    --accent: hsl(25, 98%, 40%);
+    --accent-shadow: hsl(6, 70%, 34%);
+    --bg-key-btn: hsl(0, 0%, 90%);
+    --key-btn-color: hsl(221, 14%, 31%);
+    --special-key-colors: hsl(185, 42%, 37%);
+    --special-key-shadow: hsl(185, 58%, 25%);
+}
+
+.theme-3 {
+    --bg-main: hsl(268, 75%, 9%);
+    --bg-keypad: hsl(268, 71%, 12%);
+    --bg-input: hsl(268, 71%, 12%);
+    --text-primary: hsl(52, 100%, 62%);
+    --accent: hsl(176, 100%, 44%);
+    --accent-shadow: hsl(177, 92%, 70%);
+    --bg-key-btn: hsl(268, 47%, 21%);
+    --key-btn-shadow: hsl(285, 91%, 52%);
+    --key-btn-color: hsl(52, 100%, 62%);
+    --special-key-colors: hsl(281, 89%, 26%);
+    --special-key-shadow: hsl(285, 91%, 52%);
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: "League Spartan", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calc-display__label {
+    font-size: 2rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    display: inline-block;
+    align-self: flex-end;
+}
+
+.calc-display__input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 3rem 2rem;
+    background-color: var(--bg-input);
+    border-radius: 10px;
+    font-size: 3rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-align: right;
+    user-select: none;
+    cursor: default;
+    letter-spacing: 5px;
+}
+
+.calc-display__input:focus {
+    border: none;
+    outline: none;
+}
+
+.calc-buttons__btn {
+    font-size: 2.5rem;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 15px;
+    background-color: var(--bg-key-btn);
+    color: var(--key-btn-color);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0px 6px 1px var(--key-btn-shadow);
+}
+
+.calc-buttons {
+    background-color: var(--bg-keypad);
+    margin-top: 2rem;
+    border-radius: 10px;
+}
+
+.calc-buttons__wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.calc-buttons__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.calc-buttons__actions button,
+.calc-buttons__btn--gray-color {
+    color: hsl(0, 100%, 100%);
+}
+
+.calc-buttons__btn--reset,
+.calc-buttons__btn--gray-color {
+    text-transform: uppercase;
+    background-color: var(--special-key-colors);
+    letter-spacing: 2px;
+    box-shadow: 0px 6px 1px var(--special-key-shadow);
+}
+
+.calc-buttons__btn--equals {
+    background-color: var(--accent);
+    box-shadow: 0px 6px 1px var(--accent-shadow);
+}
+
+.calc-display__theme-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.calc-display__theme-txt {
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    align-self: flex-end;
+
+}
+
+.calc-display__theme-switch-container {
+    width: 85px;
+    height: 30px;
+    padding: 0.4rem;
+    background-color: hsl(223, 31%, 20%);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.calc-display__theme-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.calc-display__theme-number {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding-bottom: 0.4rem;
+    cursor: pointer;
+}
+
+.calc-display__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.calc-display__round-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50px;
+    background-color: hsl(6, 63%, 50%);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.theme-1 .calc-display__round-btn {
+    transform: translateX(0);
+}
+
+.theme-2 .calc-display__round-btn {
+    transform: translateX(27px);
+}
+
+.theme-3 .calc-display__round-btn {
+    transform: translateX(54px);
+}
+
+
+
+@media (max-width: 764px) {
+
+    .calc-buttons__wrapper,
+    .calc-buttons__actions {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .calc-buttons__btn {
+        font-size: 1.4rem;
+        padding: 1rem;
+    }
+
+    .calc-display__input {
+        padding: 2rem;
+        font-size: 3rem;
+    }
+
+    .calc {
+        margin: 0 1rem;
+    }
+
+}
